@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import { useTodoStore } from '../store/useTodoStore';
-import { useTheme } from '../components/ThemeProvider';
+import { useTheme } from '../hooks/useTheme';
 import { TodoItem } from '../components/TodoItem';
 import { DashboardStats } from '../components/DashboardStats';
-import { PriorityLevel } from '../types';
+import type { PriorityLevel } from '../types';
 import confetti from 'canvas-confetti';
 import {
   LogOut,
@@ -161,18 +161,20 @@ export const Home = () => {
               </span>
             </div>
 
-            {/* Theme Toggle */}
             <button
+              type="button"
               onClick={toggleTheme}
               className="p-2 rounded-xl border border-border/80 hover:bg-secondary text-muted-foreground hover:text-foreground transition-all duration-200"
+              aria-label={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}
               title={theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}>
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
-            {/* Logout */}
             <button
+              type="button"
               onClick={handleLogoutClick}
               className="p-2 rounded-xl border border-border/80 hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-all duration-200"
+              aria-label="Keluar"
               title="Keluar">
               <LogOut size={16} />
             </button>
@@ -278,6 +280,7 @@ export const Home = () => {
             <div className="flex border border-border/80 rounded-xl p-1 bg-background/40 self-start sm:self-auto">
               {filterOptions.map((t) => (
                 <button
+                  type="button"
                   key={t}
                   onClick={() => {
                     if (t === 'all' || t === 'complete' || t === 'incomplete') {
@@ -339,11 +342,13 @@ export const Home = () => {
               </p>
               <div className="flex justify-end gap-3 pt-2">
                 <button
+                  type="button"
                   onClick={() => setShowLogoutConfirm(false)}
                   className="px-4 py-2 border border-border/80 rounded-xl text-xs font-semibold hover:bg-secondary transition-all">
                   Batal
                 </button>
                 <button
+                  type="button"
                   onClick={handleConfirmLogout}
                   className="px-4 py-2 bg-destructive text-destructive-foreground rounded-xl text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shadow-md">
                   Keluar

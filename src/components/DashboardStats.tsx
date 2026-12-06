@@ -1,4 +1,4 @@
-import { Todo, UserStats } from '../types';
+import type { Todo, UserStats } from '../types';
 import { Award, Flame, Calendar, CheckCircle2 } from 'lucide-react';
 
 interface DashboardStatsProps {

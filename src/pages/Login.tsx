@@ -21,7 +21,7 @@ export const Login: React.FC = () => {
     try {
       await loginWithGoogle();
       navigate('/home');
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error(err);
       setErrorMsg('Gagal masuk menggunakan akun Google Anda. Silakan coba lagi.');
     } finally {
