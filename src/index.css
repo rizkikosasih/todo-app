@@ -1,8 +1,32 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Space+Grotesk:wght@300..700&display=swap');
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+}
 
 @layer base {
   :root {
@@ -49,9 +73,7 @@
     --input: 240 5.9% 90%;
     --ring: 262.1 83.3% 57.8%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
@@ -69,7 +91,6 @@
   }
 }
 
-/* Glassmorphism utility classes */
 .glass {
   background: rgba(15, 15, 20, 0.65);
   backdrop-filter: blur(16px);
@@ -84,7 +105,6 @@
   border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
-/* Glow effects */
 .glow-primary {
   box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
 }
@@ -93,7 +113,6 @@
   box-shadow: 0 0 15px rgba(239, 68, 68, 0.15);
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

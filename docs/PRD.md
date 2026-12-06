@@ -2,12 +2,12 @@
 
 ## 1. Pendahuluan & Latar Belakang
 
-Proyek ini adalah pembaruan besar-besaran (V2) dari aplikasi Todo List sederhana (V1). V1 menggunakan React JS, Material Tailwind, dan Firebase Authentication dengan metode Email/Password tradisional. Untuk meningkatkan keterlibatan pengguna (_user engagement_) dan kegunaan aplikasi (_usability_), V2 akan dikembangkan sebagai aplikasi web modern berbasis TypeScript, menggunakan Zustand untuk manajemen state, Tailwind CSS + Shadcn UI untuk antarmuka premium, serta integrasi sistem gamifikasi (XP, level, streaks, dan selebrasi visual).
+Proyek ini adalah pembaruan besar (V2) dari aplikasi Todo List V1. Untuk meningkatkan keterlibatan dan kemudahan penggunaan, V2 dibangun sebagai aplikasi web modern berbasis React 19, Vite 8, TypeScript strict mode, Zustand 5, Tailwind CSS v4, serta Firebase 12 dengan integrasi gamifikasi (XP, level, streak, dan konfeti visual).
 
 ## 2. Tujuan & Sasaran Proyek
 
 - **Peningkatan Keterlibatan Pengguna:** Menggunakan mekanika permainan (gamifikasi) untuk memotivasi pengguna menyelesaikan tugas mereka.
-- **Modernisasi Tech Stack:** Migrasi dari JavaScript ke TypeScript untuk keandalan kode, dan dari Material Tailwind ke Shadcn UI untuk visual yang lebih modern dan bersih.
+- **Modernisasi Tech Stack:** Migrasi ke React 19, Vite 8, TypeScript strict mode, dan Tailwind CSS v4 untuk keandalan tipe dan performa build.
 - **Penyederhanaan UX:** Mengganti autentikasi email/password yang lambat dengan Google OAuth2 satu klik.
 - **Fitur Todo Lanjutan:** Menyediakan subtasks, kategori/tag dengan warna, prioritas, batasan waktu (due dates), dan grafik statistik produktivitas.
 
@@ -38,7 +38,7 @@ Proyek ini adalah pembaruan besar-besaran (V2) dari aplikasi Todo List sederhana
 ### F3.4: Dashboard Statistik & Dark Mode
 
 - **Grafik Produktivitas:** Visualisasi sederhana jumlah todo yang selesai selama 7 hari terakhir (misal: Senin - Minggu). Menggunakan visualisasi SVG kustom yang ringan atau Recharts.
-- **Tema Gelap & Terang:** Sistem peralihan tema instan (_dark/light mode_) menggunakan strategi kelas Tailwind CSS (`class` strategy) dan disimpan di `ThemeProvider` Zustand.
+- **Tema Gelap & Terang:** Sistem peralihan tema instan (_dark/light mode_) menggunakan strategi kelas CSS `.dark` dan `.light` (`ThemeProvider`) yang tersinkronisasi dengan `localStorage`.
 
 ## 4. Struktur Data (Firebase Realtime Database)
 

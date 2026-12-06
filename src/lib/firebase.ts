@@ -2,7 +2,7 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getDatabase } from 'firebase/database';
 
-const env = (import.meta as any).env;
+const env = import.meta.env;
 
 const firebaseConfig = {
   apiKey: env.VITE_APP_FIREBASE_API_KEY,

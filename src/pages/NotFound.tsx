@@ -14,6 +14,7 @@ export const NotFound: React.FC = () => {
           Maaf, halaman yang Anda cari tidak tersedia atau telah dipindahkan.
         </p>
         <button
+          type="button"
           onClick={() => navigate('/home')}
           className="flex items-center justify-center gap-2 mx-auto bg-primary text-primary-foreground font-semibold px-6 py-2.5 rounded-xl hover:opacity-90 active:scale-95 transition-all duration-200">
           <Home size={18} />

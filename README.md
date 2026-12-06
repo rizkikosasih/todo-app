@@ -1,53 +1,45 @@
 # Todo App V2 - Gamified Task Management
 
-Todo App V2 adalah pelacak tugas (To-Do List) modern berbasis web yang menggabungkan produktivitas harian dengan mekanika RPG (Role-Playing Game). Aplikasi ini merupakan pembaruan total dari versi V1 (legacy) untuk memberikan pengalaman pengguna yang lebih interaktif, responsif, dan menyenangkan.
+Todo App V2 adalah pelacak tugas berbasis web yang menggabungkan manajemen aktivitas harian dengan mekanika RPG berupa XP, level, dan streak harian. Spesifikasi kebutuhan produk terdokumentasi di [docs/PRD.md](docs/PRD.md).
 
----
-
-## 🎮 Fitur Utama
+## Fitur Utama
 
 ### 1. Gamifikasi & RPG Engine
 
-- **XP (Experience Points):** Selesaikan tugas utama untuk mendapatkan `+10 XP` dan sub-tugas untuk mendapatkan `+2 XP`.
-- **Sistem Leveling:** Kumpulkan `100 XP` untuk menaikkan tingkat level Anda. Setiap kenaikan level akan memicu letupan konfeti visual yang meriah.
-- **Daily Streaks:** Lacak konsistensi harian Anda. Menyelesaikan minimal satu tugas utama setiap hari akan menambah streak harian Anda. Jika terlewat satu hari saja, streak akan kembali ke 0.
+- **XP (Experience Points):** Menyelesaikan tugas utama memberikan `+10 XP` dan sub-tugas memberikan `+2 XP`.
+- **Sistem Leveling:** Setiap `100 XP` menaikkan satu tingkat level dan memicu konfeti perayaan pada layar.
+- **Daily Streaks:** Menyelesaikan minimal satu tugas utama setiap hari menambah hitungan streak harian. Melewatkan satu hari mereset streak kembali ke `0`.
 
 ### 2. Manajemen Tugas Lanjutan
 
-- **Sub-Tugas (Checklists):** Pecah tugas besar Anda menjadi beberapa sub-tugas yang dapat dicentang secara mandiri.
-- **Kategori & Prioritas:** Kelompokkan tugas berdasarkan label warna kategori (contoh: _Work, Personal, Leisure_) serta atur urgensi tugas (_High, Medium, Low_).
-- **Tenggat Waktu (Due Dates):** Atur tanggal batas penyelesaian tugas dengan indikator peringatan keterlambatan (_overdue_).
+- **Sub-Tugas (Checklist):** Memecah tugas utama menjadi beberapa sub-tugas yang dapat dicentang dan dihapus secara terpisah.
+- **Kategori & Prioritas:** Mengelompokkan tugas berdasarkan tag kategori dan tingkat urgensi (`High`, `Medium`, `Low`).
+- **Tenggat Waktu (Due Dates):** Menetapkan batas tanggal penyelesaian tugas dengan penanda keterlambatan.
 
 ### 3. Dashboard Produktivitas & Tema
 
-- **Grafik Produktivitas Mingguan:** Visualisasi statistik jumlah tugas selesai selama 7 hari terakhir yang digambar menggunakan komponen SVG dinamis yang sangat ringan.
-- **Mode Gelap & Terang:** Sistem peralihan tema instan yang ramah mata dan tersinkronisasi otomatis dengan `localStorage`.
+- **Grafik Produktivitas Mingguan:** Menampilkan jumlah tugas selesai selama 7 hari terakhir menggunakan grafik batang SVG ringan.
+- **Mode Gelap & Terang:** Pengalihan tema instan yang tersimpan pada `localStorage`.
 
 ### 4. Autentikasi Modern
 
-- **Google Sign-In:** Sistem masuk cepat dan aman menggunakan Google OAuth2 Firebase Auth satu klik.
+- **Google Sign-In:** Masuk satu klik menggunakan Google OAuth2 melalui Firebase Authentication.
 
----
+## Tech Stack
 
-## 💻 Tech Stack
+- **Framework:** React 19 (Vite 8 + TypeScript)
+- **Manajemen State:** Zustand 5
+- **Styling & Ikon:** Tailwind CSS v4 & Lucide React
+- **Backend:** Firebase 12 (Authentication & Realtime Database)
+- **Animasi & Efek:** Framer Motion 15 & Canvas Confetti
 
-- **Framework Utama:** React 18 (Vite + TypeScript)
-- **Manajemen State:** Zustand
-- **Desain & Gaya:** Tailwind CSS & Lucide Icons
-- **Backend:** Firebase Core (Authentication & Realtime Database)
-- **Animasi & Visual:** Framer Motion & Canvas-Confetti
-
----
-
-## 🚀 Memulai Proyek Secara Lokal
+## Menjalankan Proyek Secara Lokal
 
 ### Prasyarat
 
-Pastikan Anda sudah menginstal Node.js (v18+) dan npm di perangkat Anda.
+Pastikan Node.js versi `>=20.19.0` (direkomendasikan `22.x`) dan `npm` sudah terpasang.
 
-### 1. Kloning Repositori & Instalasi
-
-Instal seluruh paket dependensi proyek:
+### 1. Instalasi Dependensi
 
 ```bash
 npm install
@@ -55,41 +47,30 @@ npm install
 
 ### 2. Konfigurasi Environment Variables
 
-Buat berkas `.env` di direktori root dan masukkan kredensial Firebase Anda:
+Salin berkas `.env.example` menjadi `.env.local` di root repositori, lalu isi seluruh variabel Firebase berikut:
 
 ```env
-VITE_APP_FIREBASE_API_KEY=kunci_api_anda
-VITE_APP_FIREBASE_AUTH_DOMAIN=domain_auth_anda
-VITE_APP_FIREBASE_PROJECT_ID=id_proyek_anda
-VITE_APP_FIREBASE_STORAGE_BUCKET=bucket_penyimpanan_anda
-VITE_APP_FIREBASE_MESSAGING_SENDER_ID=sender_id_anda
-VITE_APP_FIREBASE_APP_ID=app_id_anda
-VITE_APP_FIREBASE_MEASUREMENT_ID=measurement_id_anda
-VITE_APP_FIREBASE_DATABASE_URL=url_realtime_database_anda
+VITE_APP_FIREBASE_API_KEY=
+VITE_APP_FIREBASE_AUTH_DOMAIN=
+VITE_APP_FIREBASE_PROJECT_ID=
+VITE_APP_FIREBASE_STORAGE_BUCKET=
+VITE_APP_FIREBASE_MESSAGING_SENDER_ID=
+VITE_APP_FIREBASE_APP_ID=
+VITE_APP_FIREBASE_MEASUREMENT_ID=
+VITE_APP_FIREBASE_DATABASE_URL=
 ```
 
-### 3. Menjalankan Server Pengembangan
-
-Jalankan server lokal di port 4000:
+### 3. Perintah Pengembangan & Verifikasi
 
 ```bash
 npm run dev
-```
-
-Buka peramban Anda dan akses halaman di `http://localhost:4000`.
-
-### 4. Build untuk Produksi
-
-Lakukan bundling proyek untuk deployment:
-
-```bash
+npm run lint
 npm run build
-```
-
-### 5. Format Kode
-
-Merapikan spasi dan indentasi file proyek menggunakan Prettier:
-
-```bash
 npm run format
 ```
+
+Buka `http://localhost:4000` pada peramban saat server pengembangan berjalan.
+
+## Deployment
+
+Proyek dikonfigurasi untuk deployment statis pada Vercel melalui [vercel.json](vercel.json) dengan target runtime Node.js `22.x` dan seluruh variabel `VITE_APP_FIREBASE_*` disimpan di pengaturan environment Vercel.

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Todo, PriorityLevel, SubTask } from '../types';
+import type { Todo, PriorityLevel, SubTask } from '../types';
 import { useTodoStore } from '../store/useTodoStore';
 import { useAuthStore } from '../store/useAuthStore';
 import {
@@ -168,8 +168,10 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
           <div className="flex items-start justify-between gap-3">
             <div className="flex items-start gap-3 flex-1 min-w-0">
               <button
+                type="button"
                 onClick={handleToggle}
-                className={`p-0.5 rounded-md hover:bg-primary/10 transition-colors text-primary shrink-0 mt-0.5`}>
+                aria-label={todo.completed ? 'Tandai belum selesai' : 'Tandai selesai'}
+                className="p-0.5 rounded-md hover:bg-primary/10 transition-colors text-primary shrink-0 mt-0.5">
                 {todo.completed ? (
                   <CheckSquare className="w-5 h-5 fill-primary/25" />
                 ) : (
@@ -236,6 +238,7 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
             {/* Actions group */}
             <div className="flex items-center gap-1 shrink-0">
               <button
+                type="button"
                 onClick={() => {
                   setEditText(todo.text);
                   setEditPriority(todo.priority);
@@ -244,19 +247,24 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
                   setIsEditing(true);
                 }}
                 className="p-1.5 rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors"
+                aria-label="Edit Tugas"
                 title="Edit Tugas">
                 <Edit3 size={15} />
               </button>
               <button
+                type="button"
                 onClick={handleDelete}
                 className="p-1.5 rounded-lg text-muted-foreground hover:bg-destructive/15 hover:text-destructive transition-colors"
+                aria-label="Hapus Tugas"
                 title="Hapus Tugas">
                 <Trash2 size={15} />
               </button>
               {totalSubtasks > 0 || !todo.completed ? (
                 <button
+                  type="button"
                   onClick={() => setIsExpanded(!isExpanded)}
                   className="p-1.5 rounded-lg text-muted-foreground hover:bg-primary/10 hover:text-primary transition-colors"
+                  aria-label="Tampilkan Subtask"
                   title="Tampilkan Subtask">
                   {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                 </button>
@@ -281,7 +289,13 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
                       className="flex items-center justify-between gap-2 group/sub">
                       <div className="flex items-center gap-2 min-w-0">
                         <button
+                          type="button"
                           onClick={() => toggleSubtask(user.uid, todo.id, subtask.id)}
+                          aria-label={
+                            subtask.completed
+                              ? 'Tandai subtask belum selesai'
+                              : 'Tandai subtask selesai'
+                          }
                           className="text-primary hover:bg-primary/10 rounded shrink-0">
                           {subtask.completed ? (
                             <CheckSquare className="w-4 h-4 fill-primary/20" />
@@ -299,8 +313,10 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
                         </span>
                       </div>
                       <button
+                        type="button"
                         onClick={() => deleteSubtask(user.uid, todo.id, subtask.id)}
                         className="p-1 rounded opacity-0 group-hover/sub:opacity-100 text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all"
+                        aria-label="Hapus Subtask"
                         title="Hapus Subtask">
                         <Trash2 size={12} />
                       </button>
@@ -320,6 +336,7 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
                     />
                     <button
                       type="submit"
+                      aria-label="Tambah Subtask"
                       className="p-1 rounded-lg bg-primary/15 text-primary hover:bg-primary/25 transition-colors shrink-0">
                       <Plus size={14} />
                     </button>

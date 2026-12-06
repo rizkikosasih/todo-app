@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { ref, onValue, set, update, remove, off } from 'firebase/database';
 import { database } from '../lib/firebase';
-import { Todo, UserStats, PriorityLevel, SubTask } from '../types';
+import type { Todo, UserStats, PriorityLevel, SubTask } from '../types';
 
 interface TodoState {
   todos: Todo[];
@@ -68,21 +68,33 @@ export const useTodoStore = create<TodoState>((setLocalStore, getStore) => ({
     const todosRef = ref(database, `todos/${userId}`);
     const unsubscribe = onValue(todosRef, (snapshot) => {
       const data = snapshot.val();
-      if (data) {
-        const todoList: Todo[] = Object.values(data).map((item: any) => {
-          // Parsing defensif untuk data V1 agar tidak error
-          return {
-            id: item.id,
-            text: item.text,
-            completed: !!item.completed,
-            timestamp: item.timestamp || Date.now(),
-            priority: item.priority || 'medium',
-            category: item.category || 'General',
-            dueDate: item.dueDate || '',
-            subtasks: item.subtasks || {}
-          };
-        });
-        // Sort descending by timestamp
+      if (data && typeof data === 'object') {
+        const rawEntries = Object.values(data as Record<string, unknown>);
+        const todoList: Todo[] = rawEntries
+          .filter((entry): entry is Record<string, unknown> =>
+            Boolean(entry && typeof entry === 'object')
+          )
+          .map((item) => {
+            const rawPriority = item.priority;
+            const priority: PriorityLevel =
+              rawPriority === 'high' || rawPriority === 'medium' || rawPriority === 'low'
+                ? rawPriority
+                : 'medium';
+
+            return {
+              id: typeof item.id === 'string' ? item.id : crypto.randomUUID(),
+              text: typeof item.text === 'string' ? item.text : '',
+              completed: Boolean(item.completed),
+              timestamp: typeof item.timestamp === 'number' ? item.timestamp : Date.now(),
+              priority,
+              category: typeof item.category === 'string' ? item.category : 'General',
+              dueDate: typeof item.dueDate === 'string' ? item.dueDate : '',
+              subtasks:
+                item.subtasks && typeof item.subtasks === 'object'
+                  ? (item.subtasks as Record<string, SubTask>)
+                  : {}
+            };
+          });
         todoList.sort((a, b) => b.timestamp - a.timestamp);
         setLocalStore({ todos: todoList });
       } else {
